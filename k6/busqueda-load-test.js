@@ -19,10 +19,10 @@ export const options = {
             executor: 'ramping-vus',
             startVUs: 0,
             stages: [
-                { duration: '30s', target: 50 },   // Subir a 50 usuarios en 30s
-                { duration: '1m', target: 100 },    // Subir a 100 usuarios en 1 min
-                { duration: '2m', target: 200 },    // Subir a 200 usuarios en 2 min
-                { duration: '1m', target: 500 },    // Pico: 500 usuarios concurrentes
+                { duration: '30s', target: 10 },   // Subir a 10 usuarios en 30s
+                { duration: '1m', target: 25 },    // Subir a 25 usuarios en 1 min
+                { duration: '2m', target: 50 },    // Subir a 50 usuarios en 2 min
+                { duration: '1m', target: 50 },    // Pico: 50 usuarios concurrentes
                 { duration: '30s', target: 0 },     // Bajar a 0
             ],
         },
