@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using TrabajoHuamanga.Aplicacion.CasosDeUso.Busqueda;
-using TrabajoHuamanga.Aplicacion.CasosDeUso.SugerenciaRubro;
+using TrabajoHuamanga.Aplicacion.CasosDeUso;
 using TrabajoHuamanga.Aplicacion.DTOs;
 using TrabajoHuamanga.Dominio.Interfaces;
 
@@ -28,20 +27,16 @@ public class HomeController : Controller
         _zonas = zonas;
     }
 
-    public async Task<IActionResult> Index(Guid? rubroId, Guid? zonaId, string? termino)
+    public async Task<IActionResult> Index(BusquedaProfesionalDto? dto)
     {
-        ViewBag.Rubros = await _rubros.ObtenerTodosAsync();
-        ViewBag.Zonas = await _zonas.ObtenerTodosAsync();
-        ViewBag.RubroSeleccionado = rubroId;
-        ViewBag.ZonaSeleccionada = zonaId;
-        ViewBag.Termino = termino;
-
-        var dto = new BusquedaDto(rubroId, zonaId, termino);
+        ViewBag.Rubros = await _rubros.ObtenerActivosAsync();
+        ViewBag.Zonas = await _zonas.ObtenerActivasAsync();
+        dto ??= new BusquedaProfesionalDto();
         var resultados = await _buscar.EjecutarAsync(dto);
         return View(resultados);
     }
 
-       [HttpPost]
+    [HttpPost]
     public async Task<IActionResult> SugerirRubro(string descripcion)
     {
         try
@@ -55,3 +50,6 @@ public class HomeController : Controller
             return Json(new { error = $"Error: {ex.Message}" });
         }
     }
+
+    public IActionResult Error() => View();
+}
