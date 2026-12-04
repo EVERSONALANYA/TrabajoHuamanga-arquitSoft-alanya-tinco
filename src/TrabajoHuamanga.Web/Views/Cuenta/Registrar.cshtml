@@ -1,8 +1,60 @@
 @{ ViewData["Title"] = "Crear Cuenta"; }
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-body p-4">
+
+<style>
+    .login-bg {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: url('/images/catedral.jpg') center/cover no-repeat;
+        filter: blur(6px) brightness(0.5);
+        transform: scale(1.1);
+        z-index: -1;
+    }
+    .login-wrapper {
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .login-card {
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        max-width: 480px;
+        width: 100%;
+    }
+    .login-card .card-body {
+        padding: 2.5rem;
+    }
+    .login-card h3 {
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
+    .login-card .btn-primary {
+        padding: 0.75rem;
+        font-size: 1.05rem;
+    }
+    .login-footer {
+        color: rgba(255,255,255,0.85);
+        text-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    .login-footer a {
+        color: #fbbf24;
+        font-weight: 700;
+    }
+</style>
+
+<div class="login-bg"></div>
+
+<div class="login-wrapper">
+    <div>
+        <div class="text-center mb-4">
+            <h2 class="text-white fw-bold" style="text-shadow: 0 2px 10px rgba(0,0,0,0.5);"><i class="fas fa-briefcase me-2"></i>Trabajo Huamanga</h2>
+            <p class="text-white-50" style="text-shadow: 0 1px 4px rgba(0,0,0,0.5);">Unete a la comunidad de profesionales de Huamanga</p>
+        </div>
+        <div class="login-card">
+            <div class="card-body">
                 <h3 class="text-center mb-4"><i class="fas fa-user-plus text-primary"></i> Crear Cuenta</h3>
                 @if (ViewBag.Error != null) { <div class="alert alert-danger"><i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error</div> }
                 <form method="post" asp-action="Registrar" asp-controller="Cuenta">
@@ -16,5 +68,6 @@
                 <hr /><p class="text-center mb-0">Ya tienes cuenta? <a asp-controller="Cuenta" asp-action="Login" class="fw-bold">Inicia sesion</a></p>
             </div>
         </div>
+        <p class="text-center mt-3 login-footer small"><i class="fas fa-map-marker-alt me-1"></i>Huamanga, Ayacucho - Peru</p>
     </div>
 </div>
