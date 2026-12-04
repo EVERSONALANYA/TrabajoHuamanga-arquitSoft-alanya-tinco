@@ -4,10 +4,6 @@ using TrabajoHuamanga.Dominio.Interfaces;
 
 namespace TrabajoHuamanga.Infraestructura.Adaptadores;
 
-/// <summary>
-/// Adaptador de OpenRouter → Gemini Flash para sugerencia de rubro.
-/// Costo: ~$0.02/mes.
-/// </summary>
 public class SugeridorRubroOpenRouter : ISugeridorRubro
 {
     private readonly HttpClient _http;
@@ -23,6 +19,9 @@ public class SugeridorRubroOpenRouter : ISugeridorRubro
 
     public async Task<string> SugerirRubroAsync(string descripcionProblema)
     {
+        if (string.IsNullOrWhiteSpace(_apiKey))
+            throw new InvalidOperationException("La API Key de OpenRouter no está configurada.");
+
         var request = new
         {
             model = _model,
@@ -47,11 +46,17 @@ public class SugeridorRubroOpenRouter : ISugeridorRubro
             temperature = 0.1
         };
 
-        _http.DefaultRequestHeaders.Clear();
-        _http.DefaultRequestHeaders.Add("Authorization", $"Bearer {_apiKey}");
+        using var httpRequest = new HttpRequestMessage(HttpMethod.Post, "https://openrouter.ai/api/v1/chat/completions");
+        httpRequest.Headers.Add("Authorization", $"Bearer {_apiKey}");
+        httpRequest.Content = JsonContent.Create(request);
 
-        var response = await _http.PostAsJsonAsync("https://openrouter.ai/api/v1/chat/completions", request);
-        response.EnsureSuccessStatusCode();
+        var response = await _http.SendAsync(httpRequest);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var errorBody = await response.Content.ReadAsStringAsync();
+            throw new HttpRequestException($"OpenRouter respondió con {response.StatusCode}: {errorBody}");
+        }
 
         var json = await response.Content.ReadFromJsonAsync<JsonElement>();
         var rubro = json.GetProperty("choices")[0]
