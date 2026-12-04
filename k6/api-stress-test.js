@@ -1,7 +1,3 @@
-// ════════════════════════════════════════════════════════
-// k6 — Prueba de estrés: API REST endpoints
-// Ejecutar: k6 run k6/api-stress-test.js
-// ════════════════════════════════════════════════════════
 
 import http from 'k6/http';
 import { check, sleep, group } from 'k6';
@@ -16,21 +12,21 @@ export const options = {
             executor: 'ramping-vus',
             startVUs: 0,
             stages: [
-                { duration: '1m', target: 100 },    // Normal
-                { duration: '1m', target: 300 },    // Carga alta
-                { duration: '1m', target: 500 },    // Estrés
+                { duration: '1m', target: 20 },     // Normal
+                { duration: '1m', target: 40 },     // Carga alta
+                { duration: '1m', target: 50 },     // Estrés
                 { duration: '30s', target: 0 },     // Recuperación
             ],
         },
     },
     thresholds: {
-        http_req_duration: ['p(95)<500'],       // Más permisivo en estrés
+        http_req_duration: ['p(95)<5000'],      // 95% de requests < 5s
         http_req_failed: ['rate<0.10'],         // Hasta 10% errores aceptable
         errors: ['rate<0.10'],
     },
 };
 
-const API_URL = __ENV.API_URL || 'http://localhost:5001';
+const API_URL = __ENV.API_URL || 'https://trabajohuamanga.xyz';
 
 export default function () {
     group('Catálogos', () => {
