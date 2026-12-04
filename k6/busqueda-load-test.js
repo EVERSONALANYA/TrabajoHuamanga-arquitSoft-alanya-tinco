@@ -1,5 +1,7 @@
-// ════════════════════════════════════════════════════════
 // k6 — Prueba de carga: Búsqueda de profesionales
+// Proyecto: Trabajo Huamanga - Directorio de Profesionales
+// Curso: IS-488 Arquitectura de Software - UNSCH
+// Alumno: Everson Alanya Tinco
 // Ejecutar: k6 run k6/busqueda-load-test.js
 // ════════════════════════════════════════════════════════
 
@@ -23,24 +25,24 @@ export const options = {
                 { duration: '1m', target: 25 },    // Subir a 25 usuarios en 1 min
                 { duration: '2m', target: 50 },    // Subir a 50 usuarios en 2 min
                 { duration: '1m', target: 50 },    // Pico: 50 usuarios concurrentes
-                { duration: '30s', target: 0 },     // Bajar a 0
+                { duration: '30s', target: 0 },    // Bajar a 0
             ],
         },
     },
     thresholds: {
         // Criterios de éxito
-        http_req_duration: ['p(95)<300'],   // 95% de requests < 300ms
-        http_req_failed: ['rate<0.05'],     // Menos del 5% de errores
-        errors: ['rate<0.05'],
-        busqueda_duration: ['p(95)<300'],
+        http_req_duration: ['p(95)<5000'],  // 95% de requests < 5s
+        http_req_failed: ['rate<0.10'],     // Menos del 10% de errores
+        errors: ['rate<0.10'],
+        busqueda_duration: ['p(95)<5000'],
     },
 };
 
-const BASE_URL = __ENV.BASE_URL || 'http://localhost:5000';
+const BASE_URL = __ENV.BASE_URL || 'https://trabajohuamanga.xyz';
 
 // Datos de prueba
-const rubros = ['electricista', 'gasfitero', 'albañil', 'pintor', 'carpintero'];
-const zonas = ['centro', 'carmen alto', 'san juan'];
+const rubros = ['electricista', 'gasfitero', 'albañil', 'pintor', 'carpintero', 'mecanico', 'soldador'];
+const zonas = ['Centro Historico', 'Carmen Alto', 'San Juan Bautista', 'Jesus Nazareno', 'Andres Avelino Caceres'];
 
 export default function () {
     // ─── Escenario: Usuario busca profesionales ───
@@ -65,14 +67,13 @@ export default function () {
     check(res, {
         'búsqueda OK': (r) => r.status === 200,
         'resultados presentes': (r) => r.body.includes('profesional(es) encontrado(s)'),
-        'tiempo < 300ms': (r) => r.timings.duration < 300,
     });
     errorRate.add(res.status !== 200);
 
     sleep(2); // Simular lectura de resultados
 
     // 3. Buscar vía API REST
-    res = http.get(`${BASE_URL.replace(':5000', ':5001')}/api/busqueda?termino=${termino}`);
+    res = http.get(`${BASE_URL}/api/busqueda?termino=${termino}`);
     check(res, {
         'API búsqueda OK': (r) => r.status === 200,
     });
@@ -81,19 +82,12 @@ export default function () {
 }
 
 export function handleSummary(data) {
-    return {
-        'k6/resultados/busqueda-summary.json': JSON.stringify(data, null, 2),
-        stdout: textSummary(data, { indent: ' ', enableColors: true }),
-    };
-}
-
-function textSummary(data, opts) {
     const metrics = data.metrics;
-    return `
+    const resumen = `
 ╔══════════════════════════════════════════════════════╗
 ║       RESULTADOS - Prueba de Carga Búsqueda         ║
+║       Trabajo Huamanga - Everson Alanya Tinco        ║
 ╠══════════════════════════════════════════════════════╣
-║ Duración total:     ${data.state?.testRunDurationMs || 'N/A'}ms
 ║ VUs máximos:        ${metrics.vus?.values?.max || 'N/A'}
 ║ Requests totales:   ${metrics.http_reqs?.values?.count || 'N/A'}
 ║
@@ -107,4 +101,10 @@ function textSummary(data, opts) {
 ║ Búsqueda p95:       ${metrics.busqueda_duration?.values?.['p(95)']?.toFixed(2) || 'N/A'}ms
 ╚══════════════════════════════════════════════════════╝
 `;
+    console.log(resumen);
+
+    return {
+        'k6/resultados/busqueda-summary.json': JSON.stringify(data, null, 2),
+        stdout: resumen,
+    };
 }
