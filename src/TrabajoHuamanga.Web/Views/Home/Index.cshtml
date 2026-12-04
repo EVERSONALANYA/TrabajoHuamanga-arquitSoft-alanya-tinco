@@ -160,9 +160,12 @@ async function sugerirRubro() {
         if (data.error) {
             div.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + data.error;
         } else {
+                        var rubroNombre = data.nombre || 'Sin sugerencia';
+            var rubroId = data.id;
+            var esVacio = !rubroId || rubroId === '00000000-0000-0000-0000-000000000000';
             div.innerHTML = '<i class="fas fa-lightbulb"></i> Te recomendamos buscar: <strong>' +
-                data.rubroSugerido + '</strong>' +
-                (data.rubroId ? ' <a href="/?rubroId=' + data.rubroId + '" class="btn btn-sm btn-warning ms-2">Buscar</a>' : '');
+                rubroNombre + '</strong>' +
+                (!esVacio ? ' <a href="/?rubroId=' + rubroId + '" class="btn btn-sm btn-warning ms-2">Buscar</a>' : '');
         }
     } catch {
         document.getElementById('iaSugerencia').innerHTML = 'Error al consultar IA';
