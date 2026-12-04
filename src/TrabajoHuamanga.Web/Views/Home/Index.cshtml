@@ -15,20 +15,25 @@
             Encuentra al profesional que necesitas en Huamanga
         </p>
 
-        <!-- Formulario de búsqueda -->
+        <!-- Botones de rubros -->
+        <div class="d-flex flex-wrap justify-content-center gap-3 mb-4 rubros-grid">
+            <a href="/" class="rubro-card @(ViewBag.RubroSeleccionado == null ? "active" : "")">
+                <span class="rubro-icon">🏠</span>
+                <span class="rubro-name">Todos</span>
+            </a>
+            @foreach (var r in rubros)
+            {
+                <a href="/?rubroId=@r.Id" class="rubro-card @(ViewBag.RubroSeleccionado?.ToString() == r.Id.ToString() ? "active" : "")">
+                    <span class="rubro-icon">@r.Icono</span>
+                    <span class="rubro-name">@r.Nombre</span>
+                </a>
+            }
+        </div>
+
+        <!-- Barra de búsqueda -->
         <form method="get" class="row g-2 justify-content-center">
-            <div class="col-md-3">
-                <select name="rubroId" class="form-select">
-                    <option value="">Todos los rubros</option>
-                    @foreach (var r in rubros)
-                    {
-                        <option value="@r.Id" selected="@(ViewBag.RubroSeleccionado?.ToString() == r.Id.ToString())">
-                            @r.Icono @r.Nombre
-                        </option>
-                    }
-                </select>
-            </div>
-            <div class="col-md-3">
+            <input type="hidden" name="rubroId" value="@ViewBag.RubroSeleccionado" />
+            <div class="col-md-4">
                 <select name="zonaId" class="form-select">
                     <option value="">Todas las zonas</option>
                     @foreach (var z in zonas)
@@ -39,7 +44,7 @@
                     }
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <input type="text" name="termino" class="form-control" placeholder="Buscar por nombre..."
                        value="@ViewBag.Termino" />
             </div>
