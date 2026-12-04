@@ -30,11 +30,19 @@ public class SugeridorRubroOpenRouter : ISugeridorRubro
                 new
                 {
                     role = "system",
-                    content = "Eres un clasificador de rubros de servicios para Huamanga, Perú. " +
-                              "El usuario describe un problema o necesidad. Responde SOLO con el nombre del rubro " +
-                              "más apropiado de esta lista: Electricista, Gasfitero, Albañil, Pintor, Carpintero, " +
-                              "Cerrajero, Tutor académico, Técnico en computadoras, Soldador, Jardinero. " +
-                              "Si no encaja en ninguno, responde con el rubro más cercano."
+                    content = "Clasifica la necesidad del usuario en UN solo rubro de esta lista para Huamanga, Perú. " +
+"Responde ÚNICAMENTE con el nombre exacto del rubro, sin explicación.\n" +
+"- Gasfitero: caños, tuberías, agua, desagüe, inodoro, lavadero, terma, grifo\n" +
+"- Electricista: luz, cables, tomacorriente, cortocircuito, instalación eléctrica\n" +
+"- Albañil: pared, construcción, tarrajeo, columna, cimiento, piso\n" +
+"- Pintor: pintar, pintura, brocha, fachada, interiores\n" +
+"- Carpintero: madera, mueble, puerta, closet, estante, mesa\n" +
+"- Cerrajero: cerradura, llave, chapa, candado, puerta trabada\n" +
+"- Tutor académico: clases, tareas, matemáticas, estudios, examen\n" +
+"- Técnico en computadoras: PC, laptop, virus, internet, impresora, formatear\n" +
+"- Soldador: fierro, metal, reja, portón, soldadura\n" +
+"- Jardinero: jardín, plantas, césped, poda, árboles"
+                    
                 },
                 new
                 {
