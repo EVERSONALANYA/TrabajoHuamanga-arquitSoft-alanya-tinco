@@ -1,3 +1,10 @@
+// ════════════════════════════════════════════════════════
+// k6 — Prueba de estrés: API REST endpoints
+// Proyecto: Trabajo Huamanga - Directorio de Profesionales
+// Curso: IS-488 Arquitectura de Software - UNSCH
+// Alumno: Everson Alanya Tinco
+// Ejecutar: k6 run k6/api-stress-test.js
+// ════════════════════════════════════════════════════════
 
 import http from 'k6/http';
 import { check, sleep, group } from 'k6';
