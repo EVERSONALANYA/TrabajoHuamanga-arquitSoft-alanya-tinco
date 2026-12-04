@@ -188,6 +188,74 @@ body {
     z-index: 1;
 }
 
+/* ─── Tarjetas de Rubros ─── */
+.rubros-grid {
+    position: relative;
+    z-index: 1;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.rubro-card {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 105px;
+    min-width: 105px;
+    height: 100px;
+    background: rgba(255,255,255,.12);
+    border: 2px solid rgba(255,255,255,.25);
+    border-radius: 1.25rem;
+    text-decoration: none;
+    color: white;
+    transition: var(--th-transition);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.rubro-card:hover {
+    background: rgba(255,255,255,.22);
+    color: white;
+    border-color: rgba(255,255,255,.5);
+    transform: translateY(-6px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0,0,0,.25);
+}
+
+.rubro-card.active {
+    background: linear-gradient(135deg, var(--th-accent), #d97706);
+    color: #1e293b;
+    border-color: var(--th-accent);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+    transform: translateY(-2px);
+}
+
+.rubro-card.active:hover {
+    background: linear-gradient(135deg, #d97706, #b45309);
+    color: #1e293b;
+    transform: translateY(-6px) scale(1.05);
+}
+
+.rubro-icon {
+    font-size: 2.2rem;
+    line-height: 1;
+}
+
+.rubro-name {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: 0.2px;
+}
+
 /* ─── IA Sugerencia ─── */
 .ia-badge {
     background: linear-gradient(135deg, #8b5cf6, #ec4899);
@@ -531,6 +599,16 @@ html {
 
 /* ─── Responsive ─── */
 @media (max-width: 768px) {
+    .rubro-card {
+        width: 85px;
+        height: 85px;
+    }
+    .rubro-icon {
+        font-size: 1.7rem;
+    }
+    .rubro-name {
+        font-size: 0.7rem;
+    }
     .hero-search {
         padding: 2rem 0 2.5rem;
         border-radius: 0 0 1.5rem 1.5rem;
