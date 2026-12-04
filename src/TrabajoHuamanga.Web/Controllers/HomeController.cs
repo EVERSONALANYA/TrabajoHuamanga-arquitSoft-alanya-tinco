@@ -41,7 +41,7 @@ public class HomeController : Controller
         return View(resultados);
     }
 
-    [HttpPost]
+       [HttpPost]
     public async Task<IActionResult> SugerirRubro(string descripcion)
     {
         try
@@ -49,11 +49,9 @@ public class HomeController : Controller
             var sugerencia = await _sugerir.EjecutarAsync(new SugerenciaRubroDto(descripcion));
             return Json(sugerencia);
         }
-        catch
+        catch (Exception ex)
         {
-            return Json(new { error = "No se pudo obtener sugerencia" });
+            Console.WriteLine($"ERROR SugerirRubro: {ex.Message}");
+            return Json(new { error = $"Error: {ex.Message}" });
         }
     }
-
-    public IActionResult Error() => View();
-}
