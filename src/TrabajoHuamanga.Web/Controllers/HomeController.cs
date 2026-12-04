@@ -28,11 +28,11 @@ public class HomeController : Controller
         _zonas = zonas;
     }
 
-    public async Task<IActionResult> Index(BusquedaProfesionalDto? dto)
+    public async Task<IActionResult> Index(BusquedaDto? dto)
     {
         ViewBag.Rubros = await _rubros.ObtenerActivosAsync();
         ViewBag.Zonas = await _zonas.ObtenerActivasAsync();
-        dto ??= new BusquedaProfesionalDto();
+        dto ??= new BusquedaDto();
         var resultados = await _buscar.EjecutarAsync(dto);
         return View(resultados);
     }
