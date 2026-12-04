@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using TrabajoHuamanga.Aplicacion.CasosDeUso;
+using TrabajoHuamanga.Aplicacion.CasosDeUso.Busqueda;
+using TrabajoHuamanga.Aplicacion.CasosDeUso.SugerenciaRubro;
 using TrabajoHuamanga.Aplicacion.DTOs;
 using TrabajoHuamanga.Dominio.Interfaces;
 
