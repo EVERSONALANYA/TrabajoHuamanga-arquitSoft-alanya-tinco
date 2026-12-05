@@ -1,9 +1,10 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using TrabajoHuamanga.Dominio.Interfaces;
 using TrabajoHuamanga.Infraestructura.Datos;
 using TrabajoHuamanga.Infraestructura.Repositorios;
-using TrabajoHuamanga.Infraestructura.Cache;
 using TrabajoHuamanga.Infraestructura.Adaptadores;
+using TrabajoHuamanga.Infraestructura.Cache;
 using TrabajoHuamanga.Aplicacion.CasosDeUso.Profesionales;
 using TrabajoHuamanga.Aplicacion.CasosDeUso.Busqueda;
 using TrabajoHuamanga.Aplicacion.CasosDeUso.Reputacion;
@@ -13,7 +14,6 @@ using TrabajoHuamanga.Aplicacion.CasosDeUso.Moderacion;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// PostgreSQL - convertir DATABASE_URL de Railway a formato Npgsql
 var databaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
 string connectionString;
 if (!string.IsNullOrEmpty(databaseUrl))
@@ -27,19 +27,15 @@ else
     connectionString = builder.Configuration.GetConnectionString("PostgreSQL")!;
 }
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(connectionString));
-
-// IMemoryCache
+builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString));
 builder.Services.AddMemoryCache();
 
-// Repositorios
 builder.Services.AddScoped<IProfesionalRepository, ProfesionalRepository>();
 builder.Services.AddScoped<ICalificacionRepository, CalificacionRepository>();
 builder.Services.AddScoped<IRubroRepository, RubroRepository>();
 builder.Services.AddScoped<IZonaRepository, ZonaRepository>();
+builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 
-// Adaptadores
 builder.Services.AddScoped<ICacheBusqueda, CacheBusquedaMemoria>();
 builder.Services.AddSingleton<IGeneradorEnlaceContacto, GeneradorEnlaceWhatsApp>();
 builder.Services.AddSingleton<ISugeridorRubro>(sp =>
@@ -55,7 +51,6 @@ builder.Services.AddSingleton<ISugeridorRubro>(sp =>
     return new SugeridorRubroConCache(sugeridor, cache);
 });
 
-// Casos de Uso
 builder.Services.AddScoped<RegistrarProfesional>();
 builder.Services.AddScoped<ObtenerProfesional>();
 builder.Services.AddScoped<BuscarProfesional>();
@@ -66,39 +61,46 @@ builder.Services.AddScoped<SugerirRubro>();
 builder.Services.AddScoped<ModerarCalificacion>();
 builder.Services.AddScoped<ReportarCalificacionCasoUso>();
 
-// Controllers + Swagger
-builder.Services.AddControllers();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Cuenta/Login";
+        options.LogoutPath = "/Cuenta/Logout";
+        options.AccessDeniedPath = "/Cuenta/Login";
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+    });
+
+builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
 {
-    c.SwaggerDoc("v1", new() { Title = "Trabajo Huamanga API", Version = "v1" });
-});
-
-builder.Services.AddCors(options =>
-{
-    options.AddDefaultPolicy(policy =>
+    c.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        Title = "Trabajo Huamanga API",
+        Version = "v1",
+        Description = "API del directorio de profesionales de Huamanga - IS-488 Arquitectura de Software UNSCH"
     });
 });
 
 var app = builder.Build();
 
-// Auto-migrate
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
 }
 
+if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); }
+app.UseStaticFiles();
 app.UseSwagger();
-app.UseSwaggerUI();
-app.UseCors();
-app.MapControllers();
-
-app.MapGet("/health", () => Results.Ok(new { status = "healthy", timestamp = DateTime.UtcNow }));
+app.UseSwaggerUI(c =>
+{
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Trabajo Huamanga API v1");
+});
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllerRoute(name: "default", pattern: "{controller=Home}/{action=Index}/{id?}");
 
 var port = Environment.GetEnvironmentVariable("PORT") ?? "8080";
 app.Run($"http://0.0.0.0:{port}");
