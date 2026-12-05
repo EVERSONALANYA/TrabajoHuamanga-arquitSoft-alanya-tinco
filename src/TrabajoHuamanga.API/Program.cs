@@ -44,11 +44,15 @@ builder.Services.AddScoped<ICacheBusqueda, CacheBusquedaMemoria>();
 builder.Services.AddSingleton<IGeneradorEnlaceContacto, GeneradorEnlaceWhatsApp>();
 builder.Services.AddSingleton<ISugeridorRubro>(sp =>
 {
-    var config = builder.Configuration.GetSection("OpenRouter");
-    return new SugeridorRubroOpenRouter(
-        new HttpClient(),
-        config["ApiKey"] ?? "",
-        config["Model"] ?? "google/gemini-flash-1.5");
+    var apiKey = Environment.GetEnvironmentVariable("OPENROUTER_API_KEY")
+        ?? builder.Configuration.GetSection("OpenRouter")["ApiKey"]
+        ?? "";
+    var model = Environment.GetEnvironmentVariable("OPENROUTER_MODEL")
+        ?? builder.Configuration.GetSection("OpenRouter")["Model"]
+        ?? "meta-llama/llama-4-scout";
+    var sugeridor = new SugeridorRubroOpenRouter(new HttpClient(), apiKey, model);
+    var cache = sp.GetRequiredService<ICacheBusqueda>();
+    return new SugeridorRubroConCache(sugeridor, cache);
 });
 
 // Casos de Uso
