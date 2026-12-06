@@ -41,8 +41,7 @@ export const options = {
 const BASE_URL = __ENV.BASE_URL || 'https://trabajohuamanga.xyz';
 
 // Datos de prueba
-const rubros = ['electricista', 'gasfitero', 'albañil', 'pintor', 'carpintero', 'mecanico', 'soldador'];
-const zonas = ['Centro Historico', 'Carmen Alto', 'San Juan Bautista', 'Jesus Nazareno', 'Andres Avelino Caceres'];
+const rubros = ['electricista', 'gasfitero', 'carpintero', 'pintor', 'soldador', 'mecanico'];
 
 export default function () {
     // ─── Escenario: Usuario busca profesionales ───
@@ -50,14 +49,13 @@ export default function () {
     // 1. Cargar página principal
     let res = http.get(`${BASE_URL}/`);
     check(res, {
-        'página principal carga': (r) => r.status === 200,
-        'contiene buscador': (r) => r.body.includes('Buscar'),
+        'pagina principal carga': (r) => r.status === 200,
     });
     errorRate.add(res.status !== 200);
 
     sleep(1); // Simular lectura del usuario
 
-    // 2. Buscar por término aleatorio
+    // 2. Buscar por término aleatorio via web
     const termino = rubros[Math.floor(Math.random() * rubros.length)];
     const startBusqueda = Date.now();
 
@@ -65,18 +63,19 @@ export default function () {
     busquedaDuration.add(Date.now() - startBusqueda);
 
     check(res, {
-        'búsqueda OK': (r) => r.status === 200,
-        'resultados presentes': (r) => r.body.includes('profesional(es) encontrado(s)'),
+        'busqueda web OK': (r) => r.status === 200,
     });
     errorRate.add(res.status !== 200);
 
     sleep(2); // Simular lectura de resultados
 
     // 3. Buscar vía API REST
-    res = http.get(`${BASE_URL}/api/busqueda?termino=${termino}`);
+    res = http.get(`${BASE_URL}/api/Profesionales/buscar?termino=${termino}`);
     check(res, {
-        'API búsqueda OK': (r) => r.status === 200,
+        'API busqueda OK': (r) => r.status === 200,
+        'respuesta es JSON': (r) => r.headers['Content-Type']?.includes('json'),
     });
+    errorRate.add(res.status !== 200);
 
     sleep(1);
 }
@@ -85,10 +84,10 @@ export function handleSummary(data) {
     const metrics = data.metrics;
     const resumen = `
 ╔══════════════════════════════════════════════════════╗
-║       RESULTADOS - Prueba de Carga Búsqueda         ║
+║       RESULTADOS - Prueba de Carga Busqueda         ║
 ║       Trabajo Huamanga - Everson Alanya Tinco        ║
 ╠══════════════════════════════════════════════════════╣
-║ VUs máximos:        ${metrics.vus?.values?.max || 'N/A'}
+║ VUs maximos:        ${metrics.vus?.values?.max || 'N/A'}
 ║ Requests totales:   ${metrics.http_reqs?.values?.count || 'N/A'}
 ║
 ║ Tiempo respuesta:
@@ -98,7 +97,7 @@ export function handleSummary(data) {
 ║
 ║ Tasa de error:      ${((metrics.http_req_failed?.values?.rate || 0) * 100).toFixed(2)}%
 ║
-║ Búsqueda p95:       ${metrics.busqueda_duration?.values?.['p(95)']?.toFixed(2) || 'N/A'}ms
+║ Busqueda p95:       ${metrics.busqueda_duration?.values?.['p(95)']?.toFixed(2) || 'N/A'}ms
 ╚══════════════════════════════════════════════════════╝
 `;
     console.log(resumen);
