@@ -33,6 +33,7 @@ public class RegistrarProfesional
         return new ProfesionalDto(
             profesional.Id, profesional.NombreCompleto, profesional.Telefono,
             profesional.Descripcion, rubro.Nombre, zona.Nombre,
-            profesional.FotoUrl, 0, 0, true);
+            profesional.FotoUrl, 0, 0, true,
+            profesional.Latitud, profesional.Longitud, profesional.DireccionExacta, profesional.MetodosPago);
     }
 }
