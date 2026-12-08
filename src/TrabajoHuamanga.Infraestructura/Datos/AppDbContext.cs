@@ -12,9 +12,11 @@ public class AppDbContext : DbContext
     public DbSet<Rubro> Rubros => Set<Rubro>();
     public DbSet<Zona> Zonas => Set<Zona>();
     public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Favorito> Favoritos => Set<Favorito>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Profesional
         modelBuilder.Entity<Profesional>(e =>
         {
             e.HasKey(p => p.Id);
@@ -22,11 +24,14 @@ public class AppDbContext : DbContext
             e.Property(p => p.Telefono).HasMaxLength(20).IsRequired();
             e.Property(p => p.Descripcion).HasMaxLength(1000);
             e.Property(p => p.FotoUrl).HasMaxLength(500);
+            e.Property(p => p.DireccionExacta).HasMaxLength(300);
+            e.Property(p => p.MetodosPago).HasMaxLength(200);
             e.HasOne(p => p.Rubro).WithMany().HasForeignKey(p => p.RubroId);
             e.HasOne(p => p.Zona).WithMany().HasForeignKey(p => p.ZonaId);
             e.HasMany(p => p.Calificaciones).WithOne(c => c.Profesional).HasForeignKey(c => c.ProfesionalId);
         });
 
+        // Calificacion
         modelBuilder.Entity<Calificacion>(e =>
         {
             e.HasKey(c => c.Id);
@@ -36,6 +41,7 @@ public class AppDbContext : DbContext
             e.Property(c => c.MotivoReporte).HasMaxLength(500);
         });
 
+        // Rubro
         modelBuilder.Entity<Rubro>(e =>
         {
             e.HasKey(r => r.Id);
@@ -43,12 +49,14 @@ public class AppDbContext : DbContext
             e.HasIndex(r => r.Nombre).IsUnique();
         });
 
+        // Zona
         modelBuilder.Entity<Zona>(e =>
         {
             e.HasKey(z => z.Id);
             e.Property(z => z.Nombre).HasMaxLength(100).IsRequired();
         });
 
+        // Usuario
         modelBuilder.Entity<Usuario>(e =>
         {
             e.HasKey(u => u.Id);
@@ -59,6 +67,16 @@ public class AppDbContext : DbContext
             e.Property(u => u.Rol).HasConversion<string>().HasMaxLength(20);
         });
 
+        // Favorito
+        modelBuilder.Entity<Favorito>(e =>
+        {
+            e.HasKey(f => f.Id);
+            e.HasOne(f => f.Usuario).WithMany().HasForeignKey(f => f.UsuarioId);
+            e.HasOne(f => f.Profesional).WithMany().HasForeignKey(f => f.ProfesionalId);
+            e.HasIndex(f => new { f.UsuarioId, f.ProfesionalId }).IsUnique();
+        });
+
+        // Datos semilla
         SembrarDatos(modelBuilder);
     }
 
@@ -66,51 +84,32 @@ public class AppDbContext : DbContext
     {
         var rubros = new[]
         {
-            Rubro.Crear("Electricista", "Instalaciones y reparaciones electricas", "⚡"),
-            Rubro.Crear("Gasfitero", "Instalaciones y reparaciones de agua y desague", "🔧"),
-            Rubro.Crear("Albanil", "Construccion y remodelacion", "🧱"),
+            Rubro.Crear("Electricista", "Instalaciones y reparaciones eléctricas", "⚡"),
+            Rubro.Crear("Gasfitero", "Instalaciones y reparaciones de agua y desagüe", "🔧"),
+            Rubro.Crear("Albañil", "Construcción y remodelación", "🧱"),
             Rubro.Crear("Pintor", "Pintura de interiores y exteriores", "🎨"),
             Rubro.Crear("Carpintero", "Muebles y estructuras de madera", "🪚"),
             Rubro.Crear("Cerrajero", "Chapas, llaves y seguridad", "🔑"),
-            Rubro.Crear("Tutor academico", "Clases particulares y reforzamiento", "📚"),
-            Rubro.Crear("Tecnico en computadoras", "Reparacion y mantenimiento de PC/laptops", "💻"),
-            Rubro.Crear("Soldador", "Soldadura y estructuras metalicas", "🔥"),
-            Rubro.Crear("Jardinero", "Mantenimiento de jardines y areas verdes", "🌿"),
-            Rubro.Crear("Mecanico", "Reparacion de vehiculos y motos", "🔩"),
-            Rubro.Crear("Peluquero", "Cortes de cabello y estilismo", "💇"),
-            Rubro.Crear("Costurera", "Confeccion y arreglo de ropa", "🧵"),
-            Rubro.Crear("Fotografo", "Fotografia para eventos y retratos", "📷"),
-            Rubro.Crear("Chef a domicilio", "Cocina y catering para eventos", "👨‍🍳"),
-            Rubro.Crear("Limpieza", "Limpieza de hogares y oficinas", "🧹"),
-            Rubro.Crear("Mudanza", "Transporte y mudanza de muebles", "🚚"),
-            Rubro.Crear("Tecnico celulares", "Reparacion de celulares y tablets", "📱"),
-            Rubro.Crear("Enfermera a domicilio", "Cuidado de salud a domicilio", "🩺"),
-            Rubro.Crear("Abogado", "Asesoria y tramites legales", "⚖️"),
-            // Profesionales y oficina
-            Rubro.Crear("Programador", "Desarrollo de software y aplicaciones", "👨‍💻"),
-            Rubro.Crear("Administrador", "Gestion empresarial y administrativa", "📊"),
-            Rubro.Crear("Contador", "Contabilidad, impuestos y finanzas", "🧮"),
-            Rubro.Crear("Disenador grafico", "Diseno de logos, afiches y publicidad", "🖌️"),
-            Rubro.Crear("Community Manager", "Manejo de redes sociales y marketing", "📲"),
-            Rubro.Crear("Arquitecto", "Diseno y planos de construccion", "📐"),
-            Rubro.Crear("Ingeniero civil", "Supervision y direccion de obras", "🏗️"),
-            Rubro.Crear("Profesor particular", "Ensenanza a domicilio nivel escolar", "👩‍🏫"),
-            Rubro.Crear("Veterinario", "Atencion y cuidado de mascotas", "🐾"),
-            Rubro.Crear("Nutricionista", "Planes de alimentacion y dietas", "🥗"),
+            Rubro.Crear("Tutor académico", "Clases particulares y reforzamiento", "📚"),
+            Rubro.Crear("Técnico en computadoras", "Reparación y mantenimiento de PC/laptops", "💻"),
+            Rubro.Crear("Soldador", "Soldadura y estructuras metálicas", "🔥"),
+            Rubro.Crear("Jardinero", "Mantenimiento de jardines y áreas verdes", "🌱"),
         };
 
         var zonas = new[]
         {
-            Zona.Crear("Andres Avelino Caceres", "Ayacucho"),
+            Zona.Crear("Andrés Avelino Cáceres", "Ayacucho"),
             Zona.Crear("Carmen Alto", "Carmen Alto"),
             Zona.Crear("San Juan Bautista", "San Juan Bautista"),
-            Zona.Crear("Jesus Nazareno", "Jesus Nazareno"),
-            Zona.Crear("Centro Historico", "Ayacucho"),
+            Zona.Crear("Jesús Nazareno", "Jesús Nazareno"),
+            Zona.Crear("Centro Histórico", "Ayacucho"),
             Zona.Crear("Santa Ana", "Ayacucho"),
             Zona.Crear("La Libertad", "Ayacucho"),
             Zona.Crear("Conchopata", "Ayacucho"),
         };
 
+        // EF Core seed requiere IDs fijos — los setea el factory method con Guid.NewGuid()
+        // Para seed usamos reflexión para fijar IDs estables
         modelBuilder.Entity<Rubro>().HasData(
             rubros.Select((r, i) => new { r.Id, r.Nombre, r.Descripcion, r.Icono, r.Activo }).ToArray()
                 .Select(x => new { Id = DeterministicGuid("rubro", x.Nombre), x.Nombre, x.Descripcion, x.Icono, x.Activo })
@@ -123,6 +122,7 @@ public class AppDbContext : DbContext
                 .ToArray()
         );
 
+        // Admin por defecto (password: Admin123!)
         var adminPasswordHash = BCryptHash("Admin123!");
         modelBuilder.Entity<Usuario>().HasData(new
         {
@@ -138,6 +138,7 @@ public class AppDbContext : DbContext
 
     private static string BCryptHash(string password)
     {
+        // Hash simple con SHA256 para seed (en producción usar BCrypt)
         var bytes = System.Text.Encoding.UTF8.GetBytes(password + "TrabajoHuamanga2024");
         var hash = System.Security.Cryptography.SHA256.Create().ComputeHash(bytes);
         return Convert.ToBase64String(hash);
@@ -145,7 +146,7 @@ public class AppDbContext : DbContext
 
     private static Guid DeterministicGuid(string prefix, string name)
     {
-        var bytes = System.Text.Encoding.UTF8.GetBytes(prefix + ":" + name);
+        var bytes = System.Text.Encoding.UTF8.GetBytes($"{prefix}:{name}");
         using var md5 = System.Security.Cryptography.MD5.Create();
         return new Guid(md5.ComputeHash(bytes));
     }
