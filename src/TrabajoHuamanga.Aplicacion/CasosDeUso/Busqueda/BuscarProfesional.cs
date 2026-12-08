@@ -32,7 +32,8 @@ public class BuscarProfesional
             .Select(p => new ProfesionalDto(
                 p.Id, p.NombreCompleto, p.Telefono, p.Descripcion,
                 p.Rubro?.Nombre ?? "", p.Zona?.Nombre ?? "",
-                p.FotoUrl, p.CalcularPromedioReputacion(), p.TotalCalificaciones(), p.Activo))
+                p.FotoUrl, p.CalcularPromedioReputacion(), p.TotalCalificaciones(), p.Activo,
+                p.Latitud, p.Longitud, p.DireccionExacta, p.MetodosPago))
             .OrderByDescending(p => p.PromedioReputacion)
             .ThenByDescending(p => p.TotalCalificaciones)
             .ToList();
