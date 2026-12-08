@@ -11,6 +11,10 @@ public class Profesional
     public Guid ZonaId { get; private set; }
     public Zona? Zona { get; private set; }
     public string? FotoUrl { get; private set; }
+    public double? Latitud { get; private set; }
+    public double? Longitud { get; private set; }
+    public string? DireccionExacta { get; private set; }
+    public string? MetodosPago { get; private set; }
     public bool Activo { get; private set; } = true;
     public DateTime FechaRegistro { get; private set; }
     public List<Calificacion> Calificaciones { get; private set; } = new();
@@ -53,12 +57,17 @@ public class Profesional
     public void Desactivar() => Activo = false;
     public void Activar() => Activo = true;
 
-    public void ActualizarPerfil(string nombre, string telefono, string descripcion, Guid rubroId, Guid zonaId)
+    public void ActualizarPerfil(string nombre, string telefono, string descripcion, Guid rubroId, Guid zonaId,
+        double? latitud = null, double? longitud = null, string? direccionExacta = null, string? metodosPago = null)
     {
         NombreCompleto = nombre.Trim();
         Telefono = telefono.Trim();
         Descripcion = descripcion?.Trim() ?? string.Empty;
         RubroId = rubroId;
         ZonaId = zonaId;
+        Latitud = latitud;
+        Longitud = longitud;
+        DireccionExacta = direccionExacta?.Trim();
+        MetodosPago = metodosPago?.Trim();
     }
 }
