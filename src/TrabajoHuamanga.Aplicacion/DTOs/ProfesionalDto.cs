@@ -10,7 +10,11 @@ public record ProfesionalDto(
     string? FotoUrl,
     double PromedioReputacion,
     int TotalCalificaciones,
-    bool Activo
+    bool Activo,
+    double? Latitud = null,
+    double? Longitud = null,
+    string? DireccionExacta = null,
+    string? MetodosPago = null
 )
 {
     public double PromedioCalificacion => PromedioReputacion;
@@ -30,7 +34,11 @@ public record ActualizarProfesionalDto(
     string Telefono,
     string Descripcion,
     Guid RubroId,
-    Guid ZonaId
+    Guid ZonaId,
+    double? Latitud = null,
+    double? Longitud = null,
+    string? DireccionExacta = null,
+    string? MetodosPago = null
 );
 
 public record BusquedaDto(
