@@ -1,0 +1,164 @@
+@model ProfesionalDto
+@using TrabajoHuamanga.Dominio.Entidades
+@{
+    ViewData["Title"] = "Editar Mi Perfil";
+    var rubros = ViewBag.Rubros as List<Rubro> ?? new List<Rubro>();
+    var zonas = ViewBag.Zonas as List<Zona> ?? new List<Zona>();
+    var profesionalId = (Guid)ViewBag.ProfesionalId;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-profesional">
+            <div class="card-body p-4">
+                <h4 class="mb-4">
+                    <i class="fas fa-user-edit me-2" style="color:var(--th-primary);"></i>Editar Mi Perfil
+                </h4>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-circle me-2"></i>@ViewBag.Error
+                    </div>
+                }
+
+                <form asp-action="Editar" method="post">
+                    <input type="hidden" name="id" value="@profesionalId" />
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Nombre completo</label>
+                            <input type="text" name="NombreCompleto" class="form-control" value="@Model.NombreCompleto" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Teléfono</label>
+                            <input type="text" name="Telefono" class="form-control" value="@Model.Telefono" required />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Rubro</label>
+                            <select name="RubroId" class="form-select" required>
+                                @foreach (var rubro in rubros)
+                                {
+                                    <option value="@rubro.Id" @(rubro.Nombre == Model.RubroNombre ? "selected" : "")>
+                                        @rubro.Icono @rubro.Nombre
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Zona</label>
+                            <select name="ZonaId" class="form-select" required>
+                                @foreach (var zona in zonas)
+                                {
+                                    <option value="@zona.Id" @(zona.Nombre == Model.ZonaNombre ? "selected" : "")>
+                                        @zona.Nombre
+                                    </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">Descripción</label>
+                            <textarea name="Descripcion" class="form-control" rows="3" required>@Model.Descripcion</textarea>
+                        </div>
+
+                        <!-- Ubicación exacta -->
+                        <div class="col-12">
+                            <hr class="my-2" />
+                            <h6 class="mb-3"><i class="fas fa-map-marked-alt me-2" style="color:var(--th-secondary);"></i>Ubicación Exacta</h6>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold">Dirección</label>
+                            <input type="text" name="DireccionExacta" class="form-control"
+                                   value="@Model.DireccionExacta"
+                                   placeholder="Ej: Jr. 28 de Julio 450, Centro Histórico" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Latitud</label>
+                            <input type="number" step="0.000001" name="Latitud" class="form-control"
+                                   value="@Model.Latitud" id="inputLatitud"
+                                   placeholder="Ej: -13.1588" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold">Longitud</label>
+                            <input type="number" step="0.000001" name="Longitud" class="form-control"
+                                   value="@Model.Longitud" id="inputLongitud"
+                                   placeholder="Ej: -74.2260" />
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" onclick="obtenerUbicacion()">
+                                <i class="fas fa-crosshairs me-1"></i>Usar mi ubicación actual
+                            </button>
+                            <small class="text-muted ms-2">O busca tu dirección en Google Maps y copia las coordenadas</small>
+                        </div>
+
+                        <!-- Métodos de pago -->
+                        <div class="col-12 mt-3">
+                            <hr class="my-2" />
+                            <h6 class="mb-3"><i class="fas fa-wallet me-2" style="color:var(--th-accent);"></i>Métodos de Pago</h6>
+                        </div>
+                        <div class="col-12">
+                            @{
+                                var metodosPagoActuales = Model.MetodosPago?.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) ?? Array.Empty<string>();
+                                var opcionesPago = new[] { "Efectivo", "Yape", "Plin", "Transferencia" };
+                            }
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (var opcion in opcionesPago)
+                                {
+                                    var isChecked = metodosPagoActuales.Contains(opcion, StringComparer.OrdinalIgnoreCase);
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input metodo-pago-check" type="checkbox" value="@opcion"
+                                               id="pago_@opcion" @(isChecked ? "checked" : "") onchange="actualizarMetodosPago()" />
+                                        <label class="form-check-label" for="pago_@opcion">
+                                            @{
+                                                var icono = opcion.ToLower() switch
+                                                {
+                                                    "efectivo" => "💵",
+                                                    "yape" => "📱",
+                                                    "plin" => "📲",
+                                                    "transferencia" => "🏦",
+                                                    _ => "💳"
+                                                };
+                                            }
+                                            @icono @opcion
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                            <input type="hidden" name="MetodosPago" id="metodosPagoHidden"
+                                   value="@Model.MetodosPago" />
+                        </div>
+
+                        <div class="col-12 mt-3">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-1"></i>Guardar Cambios
+                            </button>
+                            <a asp-action="Perfil" asp-route-id="@profesionalId" class="btn btn-outline-secondary ms-2">Cancelar</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function obtenerUbicacion() {
+    if (!navigator.geolocation) {
+        alert('Tu navegador no soporta geolocalización');
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(function(pos) {
+        document.getElementById('inputLatitud').value = pos.coords.latitude.toFixed(6);
+        document.getElementById('inputLongitud').value = pos.coords.longitude.toFixed(6);
+    }, function(err) {
+        alert('No se pudo obtener la ubicación. Permite el acceso a la ubicación en tu navegador.');
+    });
+}
+
+function actualizarMetodosPago() {
+    var checks = document.querySelectorAll('.metodo-pago-check:checked');
+    var valores = Array.from(checks).map(c => c.value);
+    document.getElementById('metodosPagoHidden').value = valores.join(',');
+}
+</script>
+}
