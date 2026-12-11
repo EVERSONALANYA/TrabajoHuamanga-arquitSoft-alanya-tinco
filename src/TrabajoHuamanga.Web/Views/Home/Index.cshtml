@@ -1,4 +1,4 @@
-@model List<ProfesionalDto>
+﻿@model List<ProfesionalDto>
 @{
     ViewData["Title"] = "Buscar Profesionales";
     var rubros = ViewBag.Rubros as List<Rubro> ?? new();
@@ -18,12 +18,12 @@
         {
             "electricista" => "fa-bolt",
             "gasfitero" or "plomero" => "fa-wrench",
-            "albañil" or "albanil" => "fa-helmet-safety",
+            "albaÃ±il" or "albanil" => "fa-helmet-safety",
             "pintor" => "fa-paint-roller",
             "carpintero" => "fa-hammer",
             "cerrajero" => "fa-key",
-            "tutor" or "tutor académico" or "tutor academico" => "fa-graduation-cap",
-            "técnico pc" or "tecnico pc" or "técnico" or "tecnico" => "fa-laptop",
+            "tutor" or "tutor acadÃ©mico" or "tutor academico" => "fa-graduation-cap",
+            "tÃ©cnico pc" or "tecnico pc" or "tÃ©cnico" or "tecnico" => "fa-laptop",
             "soldador" => "fa-fire",
             "jardinero" => "fa-seedling",
             _ => "fa-briefcase"
@@ -36,7 +36,7 @@
         {
             "abogado" => "/images/rubros/abogado.png",
             "administrador" => "/images/rubros/administrador.png",
-            "albanil" or "albañil" => "/images/rubros/albanil.png",
+            "albanil" or "albaÃ±il" => "/images/rubros/albanil.png",
             "arquitecto" => "/images/rubros/arquitecto.png",
             "carpintero" => "/images/rubros/carpintero.png",
             "cerrajero" => "/images/rubros/cerrajero.png",
@@ -44,15 +44,15 @@
             "community manager" => "/images/rubros/community.png",
             "contador" => "/images/rubros/contador.png",
             "costurera" => "/images/rubros/costurera.png",
-            "disenador grafico" or "diseñador grafico" or "diseñador gráfico" or "disenador" => "/images/rubros/disenador.png",
+            "disenador grafico" or "diseÃ±ador grafico" or "diseÃ±ador grÃ¡fico" or "disenador" => "/images/rubros/disenador.png",
             "electricista" => "/images/rubros/electricista.png",
             "enfermera a domicilio" or "enfermera" or "enfermero" => "/images/rubros/enfermera.png",
-            "fotografo" or "fotógrafo" => "/images/rubros/fotografo.png",
+            "fotografo" or "fotÃ³grafo" => "/images/rubros/fotografo.png",
             "gasfitero" or "plomero" => "/images/rubros/gasfitero.png",
             "ingeniero civil" or "ingeniero" => "/images/rubros/ingeniero.png",
             "jardinero" => "/images/rubros/jardinero.png",
             "limpieza" => "/images/rubros/limpieza.png",
-            "mecanico" or "mecánico" => "/images/rubros/mecanico.png",
+            "mecanico" or "mecÃ¡nico" => "/images/rubros/mecanico.png",
             "mudanza" => "/images/rubros/carpintero.png",
             "nutricionista" => "/images/rubros/enfermera.png",
             "peluquero" or "barbero" or "estilista" => "/images/rubros/peluquero.png",
@@ -60,9 +60,9 @@
             "profesor particular" or "profesor" or "docente" => "/images/rubros/profesor.png",
             "programador" or "desarrollador" => "/images/rubros/programador.png",
             "soldador" => "/images/rubros/soldador.png",
-            "tecnico celulares" or "técnico celulares" => "/images/rubros/tecnico-celulares.png",
-            "tecnico en computadoras" or "técnico en computadoras" or "tecnico" => "/images/rubros/tecnico.png",
-            "tutor academico" or "tutor académico" or "tutor" => "/images/rubros/profesor.png",
+            "tecnico celulares" or "tÃ©cnico celulares" => "/images/rubros/tecnico-celulares.png",
+            "tecnico en computadoras" or "tÃ©cnico en computadoras" or "tecnico" => "/images/rubros/tecnico.png",
+            "tutor academico" or "tutor acadÃ©mico" or "tutor" => "/images/rubros/profesor.png",
             "veterinario" => "/images/rubros/enfermera.png",
             _ => null
         };
@@ -79,7 +79,7 @@
             Encuentra al profesional que necesitas en Huamanga
         </p>
 
-        <!-- Formulario de búsqueda -->
+        <!-- Formulario de bÃºsqueda -->
         <form method="get" class="row g-2 justify-content-center">
             <div class="col-md-3">
                 <select name="rubroId" class="form-select">
@@ -118,7 +118,7 @@
         <div class="text-center mt-3">
             <button class="btn btn-sm btn-outline-light" data-bs-toggle="collapse" data-bs-target="#iaSection">
                 <span class="ia-badge me-1"><i class="fas fa-robot"></i> IA</span>
-                ¿No sabes qué profesional necesitas?
+                Â¿No sabes quÃ© profesional necesitas?
             </button>
         </div>
         <div class="collapse mt-3" id="iaSection">
@@ -126,7 +126,7 @@
                 <div class="col-md-6">
                     <div class="input-group">
                         <input type="text" id="iaDescripcion" class="form-control"
-                               placeholder="Describe tu problema... ej: se rompió un caño" />
+                               placeholder="Describe tu problema... ej: se rompiÃ³ un caÃ±o" />
                         <button class="btn btn-buscar" id="btnSugerir" onclick="sugerirRubro()">
                             <i class="fas fa-magic"></i> Sugerir
                         </button>
@@ -138,10 +138,10 @@
     </div>
 </div>
 
-<!-- Rubros con botones e íconos -->
+<!-- Rubros con botones e Ã­conos -->
 <div class="rubros-section">
     <div class="container">
-        <h5><i class="fas fa-th-large me-2"></i>Categorías de servicio</h5>
+        <h5><i class="fas fa-th-large me-2"></i>CategorÃ­as de servicio</h5>
         <div class="rubros-scroll">
             <a href="/" class="rubro-btn @(ViewBag.RubroSeleccionado == null ? "active" : "")">
                 <div class="rubro-icon"><i class="fas fa-th-large"></i></div>
@@ -206,7 +206,7 @@
                                 <i class="fas fa-map-marker-alt me-1"></i>@prof.ZonaNombre
                                 @if (!string.IsNullOrEmpty(prof.DireccionExacta))
                                 {
-                                    <span class="ms-1" style="color:var(--th-secondary);">· @prof.DireccionExacta</span>
+                                    <span class="ms-1" style="color:var(--th-secondary);">Â· @prof.DireccionExacta</span>
                                 }
                             </p>
                             @if (!string.IsNullOrEmpty(prof.MetodosPago))
@@ -290,8 +290,8 @@ async function sugerirRubro() {
             div.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + data.error;
         } else {
             div.innerHTML = '<i class="fas fa-lightbulb"></i> Te recomendamos buscar: <strong>' +
-                data.rubroSugerido + '</strong>' +
-                (data.rubroId ? ' <a href="/?rubroId=' + data.rubroId + '" class="btn btn-sm btn-buscar ms-2">Buscar</a>' : '');
+                data.nombre + '</strong>' +
+                (data.id ? ' <a href="/?rubroId=' + data.id + '" class="btn btn-sm btn-buscar ms-2">Buscar</a>' : '');
         }
     } catch {
         document.getElementById('iaSugerencia').innerHTML = 'Error al consultar IA';
