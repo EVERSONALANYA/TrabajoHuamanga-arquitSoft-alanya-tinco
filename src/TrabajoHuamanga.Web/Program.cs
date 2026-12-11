@@ -86,6 +86,18 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
+
+    // Agregar columnas nuevas si no existen
+    try
+    {
+        db.Database.ExecuteSqlRaw(@"
+            ALTER TABLE ""Profesionales"" ADD COLUMN IF NOT EXISTS ""Latitud"" DOUBLE PRECISION;
+            ALTER TABLE ""Profesionales"" ADD COLUMN IF NOT EXISTS ""Longitud"" DOUBLE PRECISION;
+            ALTER TABLE ""Profesionales"" ADD COLUMN IF NOT EXISTS ""DireccionExacta"" VARCHAR(300);
+            ALTER TABLE ""Profesionales"" ADD COLUMN IF NOT EXISTS ""MetodosPago"" VARCHAR(200);
+        ");
+    }
+    catch { /* columnas ya existen */ }
 }
 
 if (!app.Environment.IsDevelopment()) { app.UseExceptionHandler("/Home/Error"); }
