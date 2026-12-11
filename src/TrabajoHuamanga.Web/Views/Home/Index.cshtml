@@ -39,13 +39,33 @@
             "albañil" or "albanil" => "/images/rubros/albanil.png",
             "pintor" => "/images/rubros/pintor.png",
             "carpintero" => "/images/rubros/carpintero.png",
-            "cerrajero" => "/images/rubros/cerrajero.jpg",
-            "tutor" or "tutor académico" or "tutor academico" => "/images/rubros/tutor.png",
+            "cerrajero" => "/images/rubros/cerrajero.png",
+            "tutor" or "tutor académico" or "tutor academico" => "/images/rubros/profesor.png",
             "técnico en computadoras" or "técnico pc" or "tecnico pc" or "técnico" or "tecnico" => "/images/rubros/tecnico.png",
-            "soldador" => "/images/rubros/soldador.jpg",
-            "jardinero" => "/images/rubros/jardinero.jpg",
+            "soldador" => "/images/rubros/soldador.png",
+            "jardinero" => "/images/rubros/jardinero.png",
+            "abogado" => "/images/rubros/abogado.png",
+            "administrador" or "administrador de empresas" => "/images/rubros/administrador.png",
+            "arquitecto" => "/images/rubros/arquitecto.png",
+            "chef" or "cocinero" or "cocinera" => "/images/rubros/chef.png",
+            "community manager" or "community" or "social media" => "/images/rubros/community.png",
+            "contador" or "contadora" or "contabilidad" => "/images/rubros/contador.png",
+            "costurera" or "costurero" or "sastre" or "modista" => "/images/rubros/costurera.png",
+            "diseñador" or "disenador" or "diseñador gráfico" or "diseñadora" => "/images/rubros/disenador.png",
+            "enfermera" or "enfermero" or "enfermería" => "/images/rubros/enfermera.png",
+            "fotógrafo" or "fotografo" or "fotógrafa" => "/images/rubros/fotografo.png",
+            "ingeniero" or "ingeniera" or "ingeniero civil" => "/images/rubros/ingeniero.png",
+            "limpieza" or "servicio de limpieza" => "/images/rubros/limpieza.png",
+            "mecánico" or "mecanico" or "mecánica" => "/images/rubros/mecanico.png",
+            "peluquero" or "peluquera" or "barbero" or "estilista" => "/images/rubros/peluquero.png",
+            "profesor" or "profesora" or "docente" or "maestro" or "maestra" => "/images/rubros/profesor.png",
+            "programador" or "programadora" or "desarrollador" or "developer" => "/images/rubros/programador.png",
+            "técnico en celulares" or "tecnico en celulares" or "reparación de celulares" => "/images/rubros/tecnico-celulares.png",
+            "nutricionista" => "/images/rubros/enfermera.png",
+            "mudanza" or "servicio de mudanza" => "/images/rubros/carpintero.png",
             _ => null
         };
+    }
     }
 }
 
@@ -147,6 +167,8 @@
     </div>
 </div>
 
+@if (ViewBag.RubroSeleccionado != null)
+{
 <!-- Resultados -->
 <div class="container">
     <div class="resultados-header">
@@ -239,6 +261,9 @@
         </div>
     }
 </div>
+
+}
+}
 
 @section Scripts {
 <script>
