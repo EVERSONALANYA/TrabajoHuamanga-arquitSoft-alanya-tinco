@@ -135,13 +135,11 @@ body {
 
 /* Scroll horizontal en mobile */
 .rubros-scroll {
+    justify-content: center;
     flex-wrap: wrap;
     display: flex;
     gap: 0.5rem;
-    overflow-x: auto;
     padding-bottom: 0.5rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
 }
 
 .rubros-scroll::-webkit-scrollbar {
