@@ -2,9 +2,9 @@ namespace TrabajoHuamanga.Dominio.Entidades;
 
 public class Favorito
 {
-    public int Id { get; set; }
-    public int UsuarioId { get; set; }
-    public int ProfesionalId { get; set; }
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid UsuarioId { get; set; }
+    public Guid ProfesionalId { get; set; }
     public DateTime FechaAgregado { get; set; } = DateTime.UtcNow;
 
     public Usuario Usuario { get; set; } = null!;
