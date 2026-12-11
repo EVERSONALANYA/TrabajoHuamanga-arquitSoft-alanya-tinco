@@ -135,6 +135,7 @@ body {
 
 /* Scroll horizontal en mobile */
 .rubros-scroll {
+    flex-wrap: wrap;
     display: flex;
     gap: 0.5rem;
     overflow-x: auto;
