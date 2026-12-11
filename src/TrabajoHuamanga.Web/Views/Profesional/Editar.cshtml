@@ -38,7 +38,7 @@
                             <select name="RubroId" class="form-select" required>
                                 @foreach (var rubro in rubros)
                                 {
-                                    <option value="@rubro.Id" @(rubro.Nombre == Model.RubroNombre ? "selected" : "")>
+                                    <option value="@rubro.Id" selected="@(rubro.Nombre == Model.RubroNombre)">
                                         @rubro.Icono @rubro.Nombre
                                     </option>
                                 }
@@ -49,7 +49,7 @@
                             <select name="ZonaId" class="form-select" required>
                                 @foreach (var zona in zonas)
                                 {
-                                    <option value="@zona.Id" @(zona.Nombre == Model.ZonaNombre ? "selected" : "")>
+                                    <option value="@zona.Id" selected="@(zona.Nombre == Model.ZonaNombre)">
                                         @zona.Nombre
                                     </option>
                                 }
