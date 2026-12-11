@@ -90,11 +90,15 @@ body {
 }
 
 .rubro-btn.active .rubro-icon {
+    width: 90px !important;
+    height: 90px !important;
     background: rgba(255,255,255,.2);
     color: white;
 }
 
 .rubro-icon {
+    width: 90px !important;
+    height: 90px !important;
     width: 72px;
     height: 72px;
     border-radius: 50%;
@@ -118,6 +122,8 @@ body {
 }
 
 .rubro-btn:hover .rubro-icon {
+    width: 90px !important;
+    height: 90px !important;
     transform: scale(1.1);
     box-shadow: 0 4px 14px rgba(139,69,19,.2);
 }
@@ -488,7 +494,9 @@ footer {
     .hero-search { padding: 1.5rem 0; }
     .hero-search h1 { font-size: 1.4rem; }
     .rubros-section { padding: 1.25rem 0; }
-    .rubro-icon { width: 56px; height: 56px; font-size: 1.2rem; }
+    .rubro-icon {
+    width: 90px !important;
+    height: 90px !important; width: 56px; height: 56px; font-size: 1.2rem; }
     .rubro-btn { min-width: 76px; padding: 0.5rem 0.25rem; }
 }
 
